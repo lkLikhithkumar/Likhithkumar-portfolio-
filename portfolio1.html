@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Likhith Kumar Portfolio</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header>
+        <h1>Likhith Kumar</h1>
+        <nav>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="about">
+        <div class="about">
+            <h2>About Me</h2>
+            <p>
+                Fellow at NxtWave’s CCBP 4.0 Academy,
+                 I’m currently learning full-stack development with a specialization in 4.0 technologies.
+                 In love with the coding challenges and hands-on projects. With Industry’s first ever IRC 4.0.
+                 I'am passionate about building innovative solutions and continuosly improving my slills. I am eager to contribute to exciting projects and collaborate with like-minded 
+                 proffessionals in the tech community. 
+            </p>
+            <a href="#education" class="button">Learn More</a>
+        </div>
+        <div class="photo">
+            <img src="./profilephoto.png" alt="liki" />
+        </div>
+    </section>
+
+    <section id="education">
+        <h2>Education</h2>
+        <ul>
+            <li><strong>Schooling</strong>, Bethel International Public School</li>
+            <li><strong>Pre-University</strong>, Seshadripuram Composite PU College</li>
+            <li><strong>Bachelor of Computer Applications (ongoing)</strong>Vijaya College Jaynagar</li>
+        </ul>
+    </section>
+
+    <section id="projects">
+        <h2>Projects</h2>
+        <div class="project-list">
+            <article class="project">
+                <h3>Car Information Website </h3>
+                <img src="./carpage.jpeg" width="500px" height="200px">
+                <p>This project is a basic car information website developed using HTML and CSS. The main objective of the website is to provide users with simple and organized information about different car models. The website includes pages that display car names, images, and brief details to help users understand various cars.
+
+The structure of the website is created using HTML, which organizes the content such as headings, images, and links. CSS is used to design and style the website, making it visually appealing and easy to navigate. The website also includes links that connect users to Wikipedia pages for more detailed information about each car model.
+
+This project helped in understanding the fundamentals of web development, including webpage structure, styling, and linking external resources. It demonstrates basic front-end development skills and serves as a beginner-level project for learning how websites are built.</p>
+                <p><a href="https://carinfohub.ccbp.tech" target="_blank" class="button">Visit Site</a></p>
+            </article>
+            <article class="project">
+                <h3>Web page about Murlikant Petkar</h3>
+                <img src="./sportsman.jpeg" width="500px" height="200px">
+                <p>This project is a simple informational webpage created using only HTML. The purpose of the webpage is to present a brief introduction to Murlikant Petkar, one of India’s most inspiring Paralympic athletes.
+
+The webpage contains basic HTML elements such as headings, paragraphs, and an image to display information about his life and achievements. It includes a short description of his journey, highlighting his determination and his historic gold medal in swimming at the 1972 Paralympics.
+
+This project focuses on understanding the basic structure of HTML, including how to add text content and images to a webpage. It helped in learning how to organize information using simple HTML tags and create a basic static webpage..</p>
+                <p><a href="https://murlikantpetkar.ccbp.tech" target="_blank" class="button">Visit Site</a></p>
+            </article>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Me</h2>
+        <p>Email: <a href="mailto:lklikhithkumar2005@gmail.com">lklikhithkumar2005@gmail.com</a></p>
+        <p>LinkedIn: <a href="https://www.linkedin.com/in/likhithkumarcodee/" target="_blank">My Profile</a></p>
+        <p>Contact: 6360769824 </p>
+        <!-- add other contact links or a form -->
+    </section>
+
+    <footer>
+        <p> 2026 Likhith Kumar</p>
+    </footer>
+
+    <script>
+      // helper to update active nav link
+      function updateActiveLink() {
+        const sections = document.querySelectorAll('section');
+        const scrollPos = window.scrollY + 120; // offset for header
+        sections.forEach(sec => {
+          const top = sec.offsetTop;
+          const bottom = top + sec.offsetHeight;
+          if (scrollPos >= top && scrollPos < bottom) {
+            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+            const id = sec.getAttribute('id') || 'about';
+            const link = document.querySelector(`nav a[href="#${id}"]`);
+            if (link) link.classList.add('active');
+          }
+        });
+      }
+
+      document.addEventListener('scroll', updateActiveLink);
+      document.addEventListener('DOMContentLoaded', updateActiveLink);
+      document.querySelectorAll('nav a').forEach(a => {
+        a.addEventListener('click', () => setTimeout(updateActiveLink, 100));
+      });
+    </script>
+</body>
+</html>

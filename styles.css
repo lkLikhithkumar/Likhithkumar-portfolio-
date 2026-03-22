@@ -1,0 +1,221 @@
+/* Basic reset =============================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Color variables =========================================================== */
+:root {
+  --color-light: #1B211A;    /* dark background shade */
+  --color-primary: #628141;  /* main accent color */
+  --color-secondary: #8BAE66;/* secondary accent */
+  --color-text: #1B211A;     /* dark text for readability */
+}
+
+/* Base typography =========================================================== */
+body {
+  font-family: 'Roboto', Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: linear-gradient(135deg, var(--color-light), var(--color-primary), var(--color-secondary));
+  transition: background 0.3s, color 0.3s;
+}
+
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Roboto', Arial, sans-serif;
+}
+
+h2 {
+  font-weight: 500;
+}
+
+/* Header ------------------------------------------------------------------- */
+header {
+  background-color: var(--color-primary);
+  color: white;
+  padding: 1rem 0;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+header h1 {
+  font-size: 3rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin-bottom: 0.25rem;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Navigation ---------------------------------------------------------------- */
+header nav ul {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  list-style: none;
+  margin-top: 0.5rem;
+}
+
+header nav a {
+  color: white;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  transition: background 0.3s, color 0.3s;
+  position: relative;
+}
+
+header nav a:hover {
+  background: rgba(255,255,255,0.2);
+  border-radius: 4px;
+}
+
+header nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: white;
+  transition: width 0.3s;
+}
+
+header nav a:hover::after,
+header nav a:focus::after {
+  width: 100%;
+}
+
+header nav a.active {
+  font-weight: bold;
+}
+
+/* Hero section ------------------------------------------------------------- */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4rem 2rem;
+  background: linear-gradient(135deg, var(--color-light), var(--color-primary), var(--color-secondary));
+  gap: 3rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+
+.hero .about {
+  flex: 1 1 400px;
+  max-width: 600px;
+  text-align: left;
+}
+
+/* make the about section description stand out */
+.hero .about p {
+  color: white; /* lighter color for readability on dark gradient */
+}
+.hero .photo {
+  flex: 1 1 300px;
+  display: flex;
+  justify-content: center;
+}
+
+.hero img {
+  max-width: 400px;
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  border: 6px solid var(--color-secondary);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.hero img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Sections ----------------------------------------------------------------- */
+section {
+  padding: 4rem 2rem;
+  background-color: #fff;
+  margin: 1rem 0;
+  scroll-margin-top: 100px; /* account for sticky header */
+}
+
+section h2 {
+  margin-bottom: 1rem;
+  color: var(--color-secondary);
+  position: relative;
+}
+
+section:target {
+  background-color: #fff3e6;
+  transition: background 0.5s;
+}
+
+/* Education & project lists ------------------------------------------------ */
+#education ul,
+.project-list {
+  list-style: none;
+}
+
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.project {
+  border: 1px solid var(--color-primary);
+  padding: 1rem;
+  border-radius: 4px;
+  background-color: #fafafa;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.project p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.project:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Footer ------------------------------------------------------------------- */
+footer {
+  text-align: center;
+  padding: 1rem;
+  background-color: var(--color-secondary);
+  color: white;
+  margin-top: 2rem;
+}
+
+/* Utility classes ---------------------------------------------------------- */
+.button {
+  display: inline-block;
+  background-color: var(--color-primary);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: background 0.3s, transform 0.3s;
+}
+
+.button:hover {
+  background-color: var(--color-secondary);
+  transform: scale(1.05);
+}
+
+
+/* Responsive tweaks -------------------------------------------------------- */
+@media (max-width: 600px) {
+  .hero {
+    flex-direction: column;
+  }
+}
